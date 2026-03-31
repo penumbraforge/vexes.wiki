@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '22'
       - name: Security scan
-        run: npx vexes monitor --ci --severity high
+        run: npx @penumbraforge/vexes monitor --ci --severity high
 ```
 
 This will:
@@ -43,7 +43,7 @@ jobs:
         with:
           node-version: '22'
       - name: Run vexes
-        run: npx vexes monitor --ci --sarif > results.sarif
+        run: npx @penumbraforge/vexes monitor --ci --sarif > results.sarif
         continue-on-error: true
       - name: Upload SARIF
         uses: github/codeql-action/upload-sarif@v3
@@ -68,7 +68,7 @@ jobs:
         with:
           node-version: '22'
       - name: Deep analysis
-        run: npx vexes analyze --strict --json > analysis.json
+        run: npx @penumbraforge/vexes analyze --strict --json > analysis.json
       - name: Upload analysis
         uses: actions/upload-artifact@v4
         with:
@@ -80,7 +80,7 @@ jobs:
 
 ```yaml
 - name: npm security scan
-  run: npx vexes scan --ecosystem npm --severity critical
+  run: npx @penumbraforge/vexes scan --ecosystem npm --severity critical
 ```
 
 ## JSON output for custom integrations

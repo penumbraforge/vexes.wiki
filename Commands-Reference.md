@@ -157,7 +157,7 @@ vexes guard -- npm install <package>
 ```bash
 npm() {
   if [[ "$1" == "install" || "$1" == "i" || "$1" == "add" ]]; then
-    command npx vexes guard -- npm "$@"
+    command npx @penumbraforge/vexes guard -- npm "$@"
   else
     command npm "$@"
   fi
@@ -200,7 +200,7 @@ SARIF (Static Analysis Results Interchange Format) output conforms to the OASIS 
 
 ```yaml
 - name: Security scan
-  run: npx vexes monitor --ci --sarif > results.sarif
+  run: npx @penumbraforge/vexes monitor --ci --sarif > results.sarif
 - name: Upload SARIF
   uses: github/codeql-action/upload-sarif@v3
   with:

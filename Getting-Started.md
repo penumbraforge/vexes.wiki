@@ -4,10 +4,10 @@
 
 ```bash
 # Install globally
-npm install -g vexes
+npm install -g @penumbraforge/vexes
 
 # Or run without installing
-npx vexes scan
+npx @penumbraforge/vexes scan
 
 # Or clone the repo
 git clone https://github.com/penumbraforge/vexes.git
